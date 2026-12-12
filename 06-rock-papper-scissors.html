@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rock Paper Scissors</title>
+</head>
+<body>
+
+  <h1>Rock, Paper, Scissors</h1>
+  <p>Choose your move:</p>
+
+  <!-- Buttons using the 'name' attribute -->
+  <button name="choice" value="rock">Rock</button>
+  <button name="choice" value="paper">Paper</button>
+  <button name="choice" value="scissors">Scissors</button>
+
+  <!-- Display areas using 'id' -->
+  <p id="choices-display"></p>
+  <h3 id="result"></h3>
+  <p id="score">Player: 0 | Computer: 0</p>
+
+  <script>
+    let playerScore = 0;
+    let computerScore = 0;
+
+    // Grab elements by 'name' and 'id'
+    const choiceButtons = document.getElementsByName("choice");
+    const choicesDisplay = document.getElementById("choices-display");
+    const resultDisplay = document.getElementById("result");
+    const scoreDisplay = document.getElementById("score");
+
+    // Listen for clicks on each button
+    choiceButtons.forEach(function(button) {
+      button.addEventListener("click", function() {
+        const playerChoice = button.value;
+        playRound(playerChoice);
+      });
+    });
+
+    function playRound(playerChoice) {
+      const options = ["rock", "paper", "scissors"];
+      const computerChoice = options[Math.floor(Math.random() * options.length)];
+
+      choicesDisplay.textContent = "You chose: " + playerChoice + " | Computer chose: " + computerChoice;
+
+      // Check win conditions
+      if (playerChoice === computerChoice) {
+        resultDisplay.textContent = "It's a tie!";
+      } else if (
+        (playerChoice === "rock" && computerChoice === "scissors") ||
+        (playerChoice === "paper" && computerChoice === "rock") ||
+        (playerChoice === "scissors" && computerChoice === "paper")
+      ) {
+        playerScore++;
+        resultDisplay.textContent = "You win!";
+      } else {
+        computerScore++;
+        resultDisplay.textContent = "Computer wins!";
+      }
+
+      // Update score
+      scoreDisplay.textContent = "Player: " + playerScore + " | Computer: " + computerScore;
+    }
+  </script>
+
+</body>
+</html>
