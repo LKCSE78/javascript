@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <tittle>Rock Paper Scissors</tittle>
+  </head>
+  <body>
+    <button onlick="pickComputerMove('Rock')" >Rock</button>
+    <button onlick="pickComputerMove('Paper')" >Paper</button>
+    <button onlick="pickComputerMove('Scissor')" >Scissors</button>
+    <p id='result'></p>
+    <script>
+      let computerMove='';
+      function pickComputerMove(sign) {
+        const randomNumber = Math.random();
+        if (randomNumber >= 0 && randomNumber < 1 / 3) {
+          computerMove='Rock';
+        } else if (randomNumber >= 1 / 3 && randomNumber < 2 / 3) {
+          computerMove='Paper';
+        } else if(randomNumber >= 2 / 3 && randomNumber < 1) {
+          computerMove='Scissor';
+        }
+        result(sign);
+      }
+
+      function result(sign) {
+        if(sign==='Rock'){
+         if(computerMove===sign){
+          document.getElementById('result').textContent='Tie';
+         }else if(computerMove==='Paper'){
+          document.getElementById('result').textContent='You Lose';
+         }else if(computerMove==='Scissor'){
+          document.getElementById('result').textContent='You Win';
+         }
+        }
+        else if(computerMove==='Paper'){
+          if(computerMove===sign){
+           document.getElementById('result').textContent='Tie';
+          }else if(computerMove==='Rock'){
+           document.getElementById('result').textContent='You Win';
+          }else if(computerMove==='Scissor'){
+           document.getElementById('result').textContent='You Lose';
+          }
+        }
+        else if(computerMove==='Scissor'){
+          if(computerMove===sign){
+           document.getElementById('result').textContent='Tie';
+          }else if(computerMove==='Rock'){
+           document.getElementById('result').textContent='You Lose';
+          }else if(computerMove==='Paper'){
+           document.getElementById('result').textContent='You Win';
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
