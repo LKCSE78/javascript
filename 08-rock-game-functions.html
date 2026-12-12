@@ -4,9 +4,9 @@
     <tittle>Rock Paper Scissors</tittle>
   </head>
   <body>
-    <button onlick="pickComputerMove('Rock')" >Rock</button>
-    <button onlick="pickComputerMove('Paper')" >Paper</button>
-    <button onlick="pickComputerMove('Scissor')" >Scissors</button>
+    <button onclick="pickComputerMove('Rock')" >Rock</button>
+    <button onclick="pickComputerMove('Paper')" >Paper</button>
+    <button onclick="pickComputerMove('Scissor')" >Scissors</button>
     <p id='result'></p>
     <script>
       let computerMove='';
@@ -32,7 +32,7 @@
           document.getElementById('result').textContent='You Win';
          }
         }
-        else if(computerMove==='Paper'){
+        else if(sign==='Paper'){
           if(computerMove===sign){
            document.getElementById('result').textContent='Tie';
           }else if(computerMove==='Rock'){
@@ -41,7 +41,7 @@
            document.getElementById('result').textContent='You Lose';
           }
         }
-        else if(computerMove==='Scissor'){
+        else if(sign==='Scissor'){
           if(computerMove===sign){
            document.getElementById('result').textContent='Tie';
           }else if(computerMove==='Rock'){
